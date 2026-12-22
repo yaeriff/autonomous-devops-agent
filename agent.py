@@ -5,7 +5,7 @@ import requests
 from dotenv import load_dotenv
 from google import genai
 
-# Muat variabel rahasia dari file .env
+# Muat variabel dari file .env
 load_dotenv()
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
@@ -66,7 +66,7 @@ def kirim_pesan_biasa(pesan):
     requests.post(f"{BASE_URL}/sendMessage", json={"chat_id": CHAT_ID, "text": pesan})
 
 def tunggu_keputusan_bos():
-    print("⏳ Menunggu konfirmasi tombol dari Telegram...")
+    print(" Menunggu konfirmasi tombol dari Telegram...")
     resp = requests.get(f"{BASE_URL}/getUpdates").json()
     offset = resp["result"][-1]["update_id"] + 1 if resp.get("result") else 0
 
@@ -82,13 +82,11 @@ def tunggu_keputusan_bos():
         time.sleep(1)
 
 def eksekusi_restart_server():
-    print(f"🦾 TANGAN AI BERGERAK: Menyalakan ulang {TARGET_SERVICE}...")
+    print(f" TANGAN AI BERGERAK: Menyalakan ulang {TARGET_SERVICE}...")
     subprocess.Popen(["python", TARGET_SERVICE])
-    kirim_pesan_biasa(f"✅ EKSEKUSI BERHASIL: {TARGET_SERVICE} sudah dinyalakan ulang dan kembali beroperasi normal!")
+    kirim_pesan_biasa(f"EKSEKUSI BERHASIL: {TARGET_SERVICE} sudah dinyalakan ulang dan kembali beroperasi normal!")
 
-# ==========================================
 # PROGRAM UTAMA AGENT
-# ==========================================
 print("=== AUTONOMOUS DEVOPS AGENT AKTIF ===")
 
 # Pastikan file server.log ada sebelum dibaca
@@ -106,13 +104,13 @@ with open(LOG_FILE, "r") as file:
 
         if "ERROR" in baris_baru or "CRITICAL" in baris_baru:
             log_bersih = baris_baru.strip()
-            print(f"\n🚨 INSIDEN TERDETEKSI: {log_bersih}")
+            print(f"\n INSIDEN TERDETEKSI: {log_bersih}")
             
             analisa = tanya_otak_ai(log_bersih)
             laporan = (
-                f"🚨 INSIDEN SERVER TERDETEKSI!\n\n"
+                f"INSIDEN SERVER TERDETEKSI!\n\n"
                 f"Log:\n{log_bersih}\n\n"
-                f"📋 ANALISA AI:\n{analisa}\n\n"
+                f"ANALISA AI:\n{analisa}\n\n"
                 f"Apakah saya harus mengeksekusi perbaikan sekarang?"
             )
             
@@ -120,11 +118,11 @@ with open(LOG_FILE, "r") as file:
             keputusan = tunggu_keputusan_bos()
             
             if keputusan == "aksi_restart":
-                print("👍 Tindakan disetujui!")
+                print("Tindakan disetujui!")
                 eksekusi_restart_server()
                 file.seek(0, 2)
             else:
-                print("🛑 Tindakan diabaikan.")
+                print("Tindakan diabaikan.")
                 kirim_pesan_biasa("👌 Baik, tindakan dibatalkan. Agent kembali memantau.")
         else:
             print(f"👀 Aman: {baris_baru.strip()}")

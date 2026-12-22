@@ -13,7 +13,6 @@ tulis_log("INFO: Toko Server berhasil menyala dan melayani pembeli.")
 hitung = 1
 while True:
     time.sleep(3)
-    # 15% kemungkinan error acak per transaksi (atau hapus bagian if ini jika ingin aman terus)
     if random.random() < 0.15:
         tulis_log("CRITICAL: OutOfMemoryError - Layanan Toko Server CRASH dan berhenti total!")
         break
