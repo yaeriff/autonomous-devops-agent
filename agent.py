@@ -13,7 +13,7 @@ TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
 CHAT_ID = os.getenv("CHAT_ID")
 
 if not all([GEMINI_API_KEY, TELEGRAM_TOKEN, CHAT_ID]):
-    raise ValueError("❌ Pastikan GEMINI_API_KEY, TELEGRAM_TOKEN, dan CHAT_ID sudah diisi di file .env!")
+    raise ValueError(" Pastikan GEMINI_API_KEY, TELEGRAM_TOKEN, dan CHAT_ID sudah diisi di file .env!")
 
 client = genai.Client(api_key=GEMINI_API_KEY)
 BASE_URL = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}"
@@ -21,7 +21,7 @@ LOG_FILE = "server.log"
 TARGET_SERVICE = "mock_service.py"
 
 def tanya_otak_ai(pesan_error):
-    print("🧠 Otak AI sedang menganalisis akar masalah...")
+    print(" Otak AI sedang menganalisis akar masalah...")
     prompt = f"""
     Kamu adalah Autonomous DevOps Agent. Log server mendeteksi error berikut:
     "{pesan_error}"
@@ -40,7 +40,7 @@ def tanya_otak_ai(pesan_error):
             )
             return response.text
         except Exception as e:
-            print(f"⚠️ Model {nama_model} sedang sibuk ({e}), mencoba cadangan...")
+            print(f" Model {nama_model} sedang sibuk ({e}), mencoba cadangan...")
             time.sleep(2)
             
     return (
@@ -50,7 +50,7 @@ def tanya_otak_ai(pesan_error):
     )
 
 def kirim_laporan_dengan_tombol(pesan):
-    print("📱 Mengirim laporan + tombol izin aksi ke Telegram...")
+    print(" Mengirim laporan + tombol izin aksi ke Telegram...")
     url = f"{BASE_URL}/sendMessage"
     tombol = {
         "inline_keyboard": [
