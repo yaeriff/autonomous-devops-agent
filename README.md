@@ -7,13 +7,14 @@ An intelligent, fault-tolerant DevOps monitoring agent built with Python and **G
 ## 🏗️ System Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Mock Service / App] -->|Writes real-time logs| B[(server.log)]
     B -->|Tail -f stream| C[Python Watchdog Agent]
     C -->|Detects ERROR / CRITICAL| D{Gemini AI Triage}
-    D -->|Primary: gemini-3.5-flash-lite| E[Root Cause & Fix Analysis]
-    D -.->|Failover: gemini-2.5-flash-lite| E
-    E -->|Sends alert + Inline Keyboard| F[Telegram Bot API]
-    F -->|User clicks 'Restart'| G[Subprocess Recovery Tool]
-    G -->|Restarts service| A
+    D -->|Primary| E[gemini-3.5-flash-lite]
+    D -->|Failover| F[gemini-2.5-flash-lite]
+    E & F --> G[Root Cause & Fix Analysis]
+    G -->|Sends alert + Inline Keyboard| H[Telegram Bot API]
+    H -->|User clicks Restart| I[Subprocess Recovery]
+    I -->|Restarts service| A
 ```
